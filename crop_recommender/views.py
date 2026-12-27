@@ -183,10 +183,6 @@ def register(request):
 
 # User Login
 def user_login(request):
-
-    if request.user.is_authenticated:
-        return redirect('dashboard')
-
     if request.method == 'POST':
 
         form = AuthenticationForm(

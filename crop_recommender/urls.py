@@ -5,7 +5,7 @@ from . import views
 urlpatterns = [
 
     # Authentication
-    path('', views.dashboard, name='home'),
+    path('', views.user_login, name='home'),
     path('login/', views.user_login, name='login'),
     path('register/', views.register, name='register'),
     path('forgot-password/', views.forgot_password, name='forgot_password'),
