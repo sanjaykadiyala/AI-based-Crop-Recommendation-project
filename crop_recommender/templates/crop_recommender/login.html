@@ -1,0 +1,18 @@
+﻿{% extends 'crop_recommender/base.html' %}{% block title %}Sign in · Fieldwise{% endblock %}{% block auth %}
+<div class="kicker">WELCOME BACK</div><h2>Good to see you.</h2><p class="intro">Sign in to pick up where your farm left off.</p>
+<form method="post">{% csrf_token %}{% if form.non_field_errors %}<div class="errornote">{{ form.non_field_errors }}</div>{% endif %}
+{% for field in form %}<p>{{ field.label_tag }}{{ field }}{% if field.errors %}{{ field.errors }}{% endif %}</p>{% endfor %}
+<div class="forgot-link"><a id="forgot-password-link" href="{% url 'forgot_password' %}?start=1">Forgot password?</a></div>
+<button type="submit">Sign in to your account&nbsp; →</button></form>
+<p class="switch">New to Fieldwise? <a href="{% url 'register' %}">Create an account</a></p>
+<script>
+document.getElementById("forgot-password-link").addEventListener("click", function () {
+  const username = document.getElementById("id_username").value.trim();
+  if (username) {
+    const resetUrl = new URL(this.href, window.location.origin);
+    resetUrl.searchParams.set("username", username);
+    this.href = resetUrl.toString();
+  }
+});
+</script>
+{% endblock %}

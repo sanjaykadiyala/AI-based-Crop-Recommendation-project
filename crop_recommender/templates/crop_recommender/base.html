@@ -1,0 +1,30 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Fieldwise · Farm smarter{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'crop_recommender/site.css' %}">
+</head>
+<body>
+{% if request.user.is_authenticated %}
+<div class="app-shell">
+  <aside class="sidebar">
+    <a class="brand" href="{% url 'dashboard' %}"><span class="brand-mark">F</span><span>fieldwise<small>FARM INTELLIGENCE</small></span></a>
+    <div class="nav-label">WORKSPACE</div>
+    <nav class="nav-links">
+      <a class="{% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}" href="{% url 'dashboard' %}"><span>▦</span> Overview</a>
+      <a class="{% if request.resolver_match.url_name == 'crop_prediction' %}active{% endif %}" href="{% url 'crop_prediction' %}"><span>✳</span> Crop advisor</a>
+      <a class="{% if request.resolver_match.url_name == 'price_prediction' %}active{% endif %}" href="{% url 'price_prediction' %}"><span>↗</span> Price outlook</a>
+      <a class="{% if request.resolver_match.url_name == 'profile' %}active{% endif %}" href="{% url 'profile' %}#profile-top"><span>○</span> My profile</a>
+    </nav>
+    <div class="sidebar-bottom"><div class="profile"><span class="avatar">{{ request.user.username|first|upper }}</span><span><strong>{{ request.user.get_full_name|default:request.user.username }}</strong><small>Farmer account</small></span></div>
+      <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="logout-link" type="submit">↪ &nbsp; Sign out</button></form>
+    </div>
+  </aside>
+  <main class="main-area"><header class="topbar"><span>FIELDWISE / <b>{% block eyebrow %}WORKSPACE{% endblock %}</b></span><span class="live"><i></i> Your farm, in focus</span></header><div class="content">{% if messages %}{% for message in messages %}<div class="notice message-{{ message.tags }}">{{ message }}</div>{% endfor %}{% endif %}{% block content %}{% endblock %}</div></main>
+</div>
+{% else %}<main class="auth-page"><a class="brand auth-brand" href="{% url 'login' %}"><span class="brand-mark">F</span><span>fieldwise<small>FARM INTELLIGENCE</small></span></a><div class="auth-layout"><section class="auth-story"><div class="story-kicker"><span></span> GROW WITH CONFIDENCE</div><h1>Good decisions<br>start <em>in the field.</em></h1><p>Simple, useful insights to help you make the most of every season.</p><div class="field-illustration"><div class="sun"></div><div class="hill hill-back"></div><div class="hill hill-front"></div><div class="plant plant-one">♧</div><div class="plant plant-two">♧</div><div class="plant plant-three">♧</div></div><div class="story-foot"><span>01 / PLAN WITH PURPOSE</span><span>BUILT FOR GROWERS</span></div></section><section class="auth-card">{% if messages %}{% for message in messages %}<div class="notice message-{{ message.tags }}">{{ message }}</div>{% endfor %}{% endif %}{% block auth %}{% endblock %}</section></div><footer class="auth-footer">© 2025 Fieldwise <span>•</span> Better growing, one decision at a time</footer></main>{% endif %}
+</body></html>
