@@ -13,12 +13,13 @@ https://docs.djangoproject.com/en/6.1/ref/settings/
 from pathlib import Path
 import os
 
-# Build paths inside the project like this: BASE_DIR / 'subdir'.
+# Backend root. Frontend templates and static assets live in the sibling folder.
 BASE_DIR = Path(__file__).resolve().parent.parent
+PROJECT_ROOT = BASE_DIR.parent
 
 # Load optional local settings from .env without requiring an extra package.
 # Existing process environment variables always take precedence.
-ENV_FILE = BASE_DIR / '.env'
+ENV_FILE = PROJECT_ROOT / '.env'
 if ENV_FILE.is_file():
     for line in ENV_FILE.read_text(encoding='utf-8').splitlines():
         line = line.strip()
@@ -41,16 +42,21 @@ SECRET_KEY = os.environ.get(
 DEBUG = os.environ.get('DJANGO_DEBUG', 'true').lower() == 'true'
 
 ALLOWED_HOSTS = [
-    host.strip()
-    for host in os.environ.get(
-        'DJANGO_ALLOWED_HOSTS',
-        'ai-based-crop-recommendation-project-3.onrender.com,localhost,127.0.0.1'
-    ).split(',')
-    if host.strip()
+    'localhost',
+    '127.0.0.1',
 ]
+# Keep the standard hosts and add any deployment-specific hosts from the
+# environment.
+ALLOWED_HOSTS.extend(
+    host.strip()
+    for host in os.environ.get('DJANGO_ALLOWED_HOSTS', '').split(',')
+    if host.strip() and host.strip() not in ALLOWED_HOSTS
+)
 
 CSRF_TRUSTED_ORIGINS = [
-    'https://ai-based-crop-recommendation-project-3.onrender.com',
+    origin.strip()
+    for origin in os.environ.get('DJANGO_CSRF_TRUSTED_ORIGINS', '').split(',')
+    if origin.strip()
 ]
 # Application definition
 
@@ -79,7 +85,7 @@ ROOT_URLCONF = 'crop_site.urls'
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
-        'DIRS': [],
+        'DIRS': [PROJECT_ROOT / 'frontend' / 'templates'],
         'APP_DIRS': True,
         'OPTIONS': {
             'context_processors': [
@@ -100,7 +106,7 @@ WSGI_APPLICATION = 'crop_site.wsgi.application'
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
+        'NAME': PROJECT_ROOT / 'db.sqlite3',
     }
 }
 
@@ -140,6 +146,7 @@ USE_TZ = True
 # https://docs.djangoproject.com/en/6.1/howto/static-files/
 
 STATIC_URL = 'static/'
+STATICFILES_DIRS = [PROJECT_ROOT / 'frontend' / 'static']
 
 
 # Email
