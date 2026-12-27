@@ -1,0 +1,6 @@
+﻿{% extends 'crop_recommender/base.html' %}{% block title %}Create account · Fieldwise{% endblock %}{% block auth %}
+<div class="kicker">GET STARTED</div><h2>Create your account.</h2><p class="intro">A few details, then you’re ready to grow.</p>
+<form method="post">{% csrf_token %}{% if form.non_field_errors %}<div class="errornote">{{ form.non_field_errors }}</div>{% endif %}
+{% for field in form %}<p>{{ field.label_tag }}{{ field }}{% if field.errors %}{{ field.errors }}{% endif %}</p>{% endfor %}
+<button type="submit">Create farmer account&nbsp; →</button></form>
+<p class="switch">Already have an account? <a href="{% url 'login' %}">Sign in</a></p>{% endblock %}
